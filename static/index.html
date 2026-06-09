@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StoryForge</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>StoryForge</h1>
+      <span class="subtitle">AI Storyboard & Voice Generator</span>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="script">📝 Script</button>
+      <button class="tab" data-tab="voice">🎙 Voice</button>
+      <button class="tab" data-tab="settings">⚙ Settings</button>
+    </nav>
+
+    <main class="content">
+      <section class="panel active" id="panel-script">
+        <div class="form-group">
+          <label class="label">Story Idea / Topic</label>
+          <textarea id="topicInput" class="textarea" placeholder="Describe your story idea...&#10;&#10;e.g. A lone astronaut discovers an ancient alien civilization on a distant moon and must decide whether to make contact."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="label">Additional Details (optional — tone, genre, character specifics, etc.)</label>
+          <textarea id="detailsInput" class="textarea" placeholder="e.g. Film noir style, set in 1980s Tokyo, main character is a cynical detective with a prosthetic arm, dialogue should be sparse and moody"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="label">Video Length (seconds)</label>
+            <input id="durationInput" class="input" type="number" min="5" max="60" value="30" placeholder="15-60 seconds">
+          </div>
+          <div class="form-group">
+            <label class="label">&nbsp;</label>
+            <button id="generateScriptBtn" class="btn btn-primary">Generate Script</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="label">Generated Script</label>
+          <textarea id="scriptOutput" class="textarea script-output" placeholder="Generated script will appear here... You can edit it directly." readonly></textarea>
+        </div>
+
+        <div class="form-row">
+          <button id="parseBtn" class="btn btn-primary" disabled>Parse Visual Prompts →</button>
+          <button id="pasteBtn" class="btn btn-secondary">Paste script instead</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-voice">
+        <div class="progress-section" id="progressSection" style="display:none">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-text" id="progressText">0/0</span>
+        </div>
+
+        <div class="queue-header">
+          <h2>Scene Narrations</h2>
+          <span id="sceneCount" class="scene-count">0 scenes</span>
+        </div>
+
+        <div class="controls-row">
+          <button id="generateVoiceBtn" class="btn btn-primary" disabled>Generate All Voice</button>
+          <button id="downloadAllVoiceBtn" class="btn btn-secondary" disabled>Download All</button>
+          <button id="resetBtn" class="btn btn-secondary">Reset</button>
+        </div>
+
+        <div class="voice-list" id="voiceList"></div>
+      </section>
+
+      <section class="panel" id="panel-settings">
+        <div class="form-group">
+          <label class="label">Output Folder</label>
+          <input id="outputPath" class="input" type="text" placeholder="Downloads/Storyboard" value="Downloads/Storyboard">
+        </div>
+        <div class="form-group">
+          <label class="label">HuggingFace API Token</label>
+          <input id="apiTokenInput" class="input" type="password" placeholder="hf_...">
+        </div>
+        <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Powered by HuggingFace Inference API — TTS by ESPnet VITS</span>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
